@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTO · 400 level CS registration</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #e8f0ee;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 60, 30, 0.25);
+            overflow: hidden;
+        }
+
+        .futo-header {
+            background: #1b4d3d;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .futo-header i {
+            font-size: 2.2rem;
+        }
+
+        .futo-header h1 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .futo-header .badge {
+            background: rgba(255,255,255,0.15);
+            margin-left: auto;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .panel {
+            padding: 2.5rem 2rem;
+        }
+
+        #loginPanel {
+            background: white;
+        }
+
+        .login-card {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            color: #1b4d3d;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            color: #1e3b2f;
+            margin-bottom: 0.3rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #d5e3de;
+            border-radius: 60px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #1b4d3d;
+            box-shadow: 0 0 0 3px rgba(27,77,61,0.15);
+        }
+
+        .btn {
+            background: #1b4d3d;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background: #0f3a2c;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #1b4d3d;
+            border: 2px solid #1b4d3d;
+        }
+
+        .btn-outline:hover {
+            background: #ebf3ef;
+        }
+
+        .demo-note {
+            margin-top: 1.5rem;
+            background: #f2f9f5;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #1b4d3d;
+            border: 1px dashed #9bc0b0;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            color: #1b4d3d;
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+        }
+
+        .table-wrapper {
+            background: #f9fdfb;
+            border-radius: 24px;
+            padding: 0.2rem;
+            border: 1px solid #dde9e2;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 1rem;
+            background: #e2f0e9;
+            color: #0f3a2c;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid #cde0d7;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .course-icon {
+            font-size: 1.3rem;
+            color: #1b4d3d;
+            width: 40px;
+        }
+
+        .btn-add, .btn-remove, .btn-clear, .btn-print, .btn-download {
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            transition: 0.15s;
+            border: 1px solid transparent;
+        }
+
+        .btn-add {
+            background: #1b4d3d;
+            color: white;
+        }
+
+        .btn-add:hover:not(:disabled) {
+            background: #0f3a2c;
+        }
+
+        .btn-add:disabled {
+            background: #b3cfc2;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .btn-remove {
+            background: #fff1f0;
+            color: #b13e3e;
+            border-color: #f3cdcd;
+        }
+
+        .btn-remove:hover {
+            background: #ffe0de;
+        }
+
+        .btn-clear {
+            background: white;
+            color: #1b4d3d;
+            border: 1px solid #1b4d3d;
+        }
+
+        .btn-print {
+            background: #1b4d3d;
+            color: white;
+        }
+        .btn-download {
+            background: #2b5e4f;
+            color: white;
+        }
+
+        .cart-summary {
+            background: #f0f9f4;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px solid #c0dbcf;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1b4d3d;
+            border-bottom: 2px dotted #9bc0b0;
+            padding: 0.8rem 0;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .message-area {
+            background: #e7f3ee;
+            border-radius: 60px;
+            padding: 0.8rem 1.8rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #1b4d3d;
+            color: #0a2b20;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 1.8rem;
+        }
+
+        .badge-credit {
+            background: #c4e2d4;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #0f3a2c;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #577b6b;
+        }
+
+        /* print style */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-area, .print-area * {
+                visibility: visible;
+            }
+            .print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 2rem;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="portal-container">
+    <!-- header -->
+    <div class="futo-header">
+        <i class="fas fa-laptop-code"></i>
+        <h1>FUTO · 400 level CS registration</h1>
+        <span class="badge"><i class="far fa-calendar-alt"></i> 2024/2025 session</span>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div id="loginPanel" class="panel">
+        <div class="login-card">
+            <i class="fas fa-user-graduate" style="font-size: 3rem; color:#1b4d3d;"></i>
+            <h2>student login</h2>
+            <div class="input-group">
+                <label><i class="far fa-user"></i> username</label>
+                <input type="text" id="username" value="cs_student">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-lock"></i> password</label>
+                <input type="password" id="password" value="futo400">
+            </div>
+            <button class="btn" id="loginBtn"><i class="fas fa-sign-in-alt"></i> sign in</button>
+            <div class="demo-note">
+                <i class="fas fa-flask"></i> demo: <strong>cs_student</strong> / <strong>futo400</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN REGISTRATION PANEL (hidden after login) -->
+    <div id="mainPanel" class="panel" style="display: none;">
+        <div id="messageBox" class="message-area no-print">
+            <i class="fas fa-circle-info"></i> <span id="messageText">Ready to register</span>
+        </div>
+
+        <div class="dashboard">
+            <!-- available courses -->
+            <div class="courses-section">
+                <div class="section-title">
+                    <i class="fas fa-book-open"></i> available 400-level CS courses
+                </div>
+                <div class="table-wrapper">
+                    <table id="availableCoursesTable">
+                        <thead>
+                            <tr><th></th><th>Code</th><th>Course title</th><th>Credits</th><th></th></tr>
+                        </thead>
+                        <tbody id="availableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- cart section -->
+            <div class="cart-section">
+                <div class="section-title">
+                    <i class="fas fa-cart-shopping"></i> registered courses
+                </div>
+                <div class="table-wrapper print-area" id="printableCart">
+                    <table id="cartTable">
+                        <thead><tr><th></th><th>Code</th><th>Title</th><th>Credits</th><th></th></tr></thead>
+                        <tbody id="cartBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span><i class="fas fa-layer-group"></i> total courses</span>
+                        <span id="totalCourses">0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span><i class="fas fa-weight-scale"></i> total credits</span>
+                        <span id="totalCredits">0</span>
+                    </div>
+                </div>
+
+                <!-- action buttons: print, download, clear, logout -->
+                <div class="action-bar no-print">
+                    <button class="btn-print" id="printBtn"><i class="fas fa-print"></i> print</button>
+                    <button class="btn-download" id="downloadBtn"><i class="fas fa-download"></i> download list</button>
+                    <button class="btn-clear" id="clearCartBtn"><i class="fas fa-trash-alt"></i> clear</button>
+                    <button class="btn-outline btn" id="logoutBtn" style="margin-left:auto;"><i class="fas fa-sign-out-alt"></i> logout</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note no-print">
+            <i class="fas fa-credit-card"></i> all 400 level CS courses • credits shown
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- 400 LEVEL CS COURSES ----------
+        const masterCourses = [
+            { code: "CSC401", title: "Advanced Algorithms", credits: 3, dept: "CSC" },
+            { code: "CSC402", title: "Compiler Construction", credits: 3, dept: "CSC" },
+            { code: "CSC403", title: "Operating Systems", credits: 3, dept: "CSC" },
+            { code: "CSC404", title: "Database Systems", credits: 3, dept: "CSC" },
+            { code: "CSC405", title: "Software Engineering", credits: 3, dept: "CSC" },
+            { code: "CSC406", title: "Artificial Intelligence", credits: 3, dept: "CSC" },
+            { code: "CSC407", title: "Computer Networks", credits: 3, dept: "CSC" },
+            { code: "CSC408", title: "Project / Seminar", credits: 4, dept: "CSC" },
+            { code: "CSC409", title: "Cryptography", credits: 3, dept: "CSC" },
+            { code: "CSC410", title: "Human Computer Interaction", credits: 2, dept: "CSC" }
+        ];
+
+        // icon – all CS use laptop-code
+        const deptIcon = { CSC: "fa-laptop-code" };
+
+        // ---------- STATE ----------
+        let cart = [];
+        let loggedIn = false;
+
+        // DOM elements
+        const loginPanel = document.getElementById('loginPanel');
+        const mainPanel = document.getElementById('mainPanel');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const printBtn = document.getElementById('printBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const usernameInp = document.getElementById('username');
+        const passwordInp = document.getElementById('password');
+        const messageText = document.getElementById('messageText');
+        const availableBody = document.getElementById('availableBody');
+        const cartBody = document.getElementById('cartBody');
+        const totalCoursesSpan = document.getElementById('totalCourses');
+        const totalCreditsSpan = document.getElementById('totalCredits');
+
+        function setMessage(msg, isSuccess = true) {
+            messageText.innerText = msg;
+            const msgBox = document.getElementById('messageBox');
+            msgBox.style.borderLeftColor = isSuccess ? '#1b4d3d' : '#b13e3e';
+        }
+
+        function getIconClass() {
+            return "fa-laptop-code"; // all cs
+        }
+
+        // render available courses (no time column, only duplicate check)
+        function renderAvailable() {
+            let html = '';
+            for (let course of masterCourses) {
+                const inCart = cart.some(c => c.code === course.code);
+                const buttonDisabled = inCart;
+                const buttonText = inCart ? '<i class="fas fa-check-circle"></i> in cart' : '<i class="fas fa-plus-circle"></i> add';
+                const buttonTitle = inCart ? 'Already registered' : 'Add to registration';
+
+                html += `<tr>
+                    <td class="course-icon"><i class="fas ${getIconClass()}"></i></td>
+                    <td><strong>${course.code}</strong></td>
+                    <td>${course.title}</td>
+                    <td><span class="badge-credit">${course.credits} cr</span></td>
+                    <td>
+                        <button class="btn-add" data-code="${course.code}" ${buttonDisabled ? 'disabled' : ''} title="${buttonTitle}">${buttonText}</button>
+                    </td>
+                </tr>`;
+            }
+            availableBody.innerHTML = html;
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:#577b6b;"><i class="fas fa-box-open"></i> no courses registered yet</td></tr>`;
+                return;
+            }
+            let html = '';
+            cart.forEach(course => {
+                html += `<tr>
+                    <td class="course-icon"><i class="fas ${getIconClass()}"></i></td>
+                    <td>${course.code}</td>
+                    <td>${course.title}</td>
+                    <td>${course.credits}</td>
+                    <td>
+                        <button class="btn-remove" data-code="${course.code}" title="remove from registration"><i class="fas fa-trash-can"></i> remove</button>
+                    </td>
+                </tr>`;
+            });
+            cartBody.innerHTML = html;
+        }
+
+        function updateTotals() {
+            totalCoursesSpan.innerText = cart.length;
+            totalCreditsSpan.innerText = cart.reduce((sum, c) => sum + c.credits, 0);
+        }
+
+        function refreshUI() {
+            renderAvailable();
+            renderCart();
+            updateTotals();
+        }
+
+        // ---------- CART ACTIONS ----------
+        function addToCart(course) {
+            if (cart.some(c => c.code === course.code)) {
+                setMessage(`⚠️ ${course.code} already registered`, false);
+                refreshUI();
+                return;
+            }
+            cart.push(course);
+            setMessage(`✅ ${course.code} added to registration`, true);
+            refreshUI();
+        }
+
+        function removeFromCart(courseCode) {
+            const removed = cart.find(c => c.code === courseCode);
+            cart = cart.filter(c => c.code !== courseCode);
+            setMessage(`🗑️ ${courseCode} removed`, true);
+            refreshUI();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                setMessage('cart already empty', false);
+                return;
+            }
+            cart = [];
+            setMessage('🧹 registration cleared', true);
+            refreshUI();
+        }
+
+        // ---------- PRINT & DOWNLOAD ----------
+        function printRegistration() {
+            window.print();
+        }
+
+        function downloadTxt() {
+            if (cart.length === 0) {
+                setMessage('nothing to download — cart empty', false);
+                return;
+            }
+            let content = "FUTO 400 LEVEL CS REGISTRATION\n";
+            content += "================================\n";
+            content += "Code\tTitle\tCredits\n";
+            cart.forEach(c => {
+                content += `${c.code}\t${c.title}\t${c.credits}\n`;
+            });
+            content += "================================\n";
+            content += `Total courses: ${cart.length}\n`;
+            content += `Total credits: ${cart.reduce((s,c) => s + c.credits,0)}\n`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `futo_registration_${new Date().toISOString().slice(0,10)}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            setMessage('📄 registration list downloaded', true);
+        }
+
+        // ---------- EVENT DELEGATION ----------
+        document.addEventListener('click', function(e) {
+            if (!loggedIn) return;
+
+            if (e.target.closest('.btn-add') && !e.target.closest('.btn-add').disabled) {
+                const btn = e.target.closest('.btn-add');
+                const code = btn.getAttribute('data-code');
+                const course = masterCourses.find(c => c.code === code);
+                if (course) addToCart(course);
+            }
+
+            if (e.target.closest('.btn-remove')) {
+                const btn = e.target.closest('.btn-remove');
+                const code = btn.getAttribute('data-code');
+                removeFromCart(code);
+            }
+        });
+
+        // ---------- LOGIN / LOGOUT ----------
+        function doLogin() {
+            const user = usernameInp.value.trim();
+            const pass = passwordInp.value.trim();
+            if (user === 'cs_student' && pass === 'futo400') {
+                loggedIn = true;
+                loginPanel.style.display = 'none';
+                mainPanel.style.display = 'block';
+                cart = [];
+                setMessage('🔐 welcome, 400 level CS student!', true);
+                refreshUI();
+            } else {
+                alert('Invalid credentials. Use cs_student / futo400');
+            }
+        }
+
+        function doLogout() {
+            loggedIn = false;
+            cart = [];
+            loginPanel.style.display = 'block';
+            mainPanel.style.display = 'none';
+            usernameInp.value = 'cs_student';
+            passwordInp.value = 'futo400';
+        }
+
+        loginBtn.addEventListener('click', doLogin);
+        logoutBtn.addEventListener('click', doLogout);
+        clearCartBtn.addEventListener('click', clearCart);
+        printBtn.addEventListener('click', printRegistration);
+        downloadBtn.addEventListener('click', downloadTxt);
+
+        passwordInp.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') doLogin();
+        });
+
+        setMessage('please log in', true);
+    })();
+</script>
+</body>
+</html>
